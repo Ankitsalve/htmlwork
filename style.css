@@ -1,0 +1,853 @@
+:root {
+    color-scheme: light;
+    --ink: #383b32;
+    --muted: #77786e;
+    --cream: #fbf8f2;
+    --rose: #f0dfd7;
+    --peach: #f4e5da;
+    --lilac: #ebe8f1;
+    --sage: #e6eadf;
+    --green: #697662;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--cream);
+    font-family: var(--sans);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+}
+
+.page-width {
+    width: min(1120px, calc(100% - 64px));
+    margin-inline: auto;
+}
+
+.site-header {
+    width: min(1280px, calc(100% - 64px));
+    min-height: 88px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+}
+
+.brand-mark {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e6e9dc;
+    color: #64705d;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 4vw, 48px);
+    color: #64665d;
+    font-size: 13px;
+}
+
+.site-nav a,
+.header-link,
+.footer-top {
+    transition: color 180ms ease;
+}
+
+.site-nav a:hover,
+.header-link:hover,
+.footer-top:hover {
+    color: #a76e62;
+}
+
+.header-link {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.header-link span {
+    margin-left: 5px;
+}
+
+.hero {
+    min-height: 575px;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: clamp(36px, 7vw, 88px);
+    padding-block: 36px 62px;
+}
+
+.hero-copy {
+    padding-block: 20px;
+}
+
+.eyebrow {
+    margin: 0 0 17px;
+    color: #8d746b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #c28d7e;
+    vertical-align: 1px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -1.7px;
+    line-height: 1.12;
+}
+
+h1 {
+    max-width: 550px;
+    margin-bottom: 21px;
+    font-size: clamp(48px, 6vw, 76px);
+}
+
+h1 em,
+h2 em {
+    color: #a97468;
+    font-weight: 400;
+}
+
+.hero-description {
+    max-width: 420px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.button {
+    min-height: 49px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+    padding: 0 22px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: transform 180ms ease, background 180ms ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-dark {
+    background: #4a5043;
+    color: #fffdf8;
+}
+
+.button-dark:hover {
+    background: #353a31;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #c9b8a9;
+    padding-bottom: 3px;
+    color: #55574e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 49px;
+}
+
+.hero-note p {
+    margin: 0;
+    color: #858379;
+    font-size: 11px;
+}
+
+.note-stars {
+    color: #bc9072;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero-art {
+    min-height: 445px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: 48% 48% 6px 6px;
+    background:
+        radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.72), transparent 34%),
+        linear-gradient(145deg, #e8e8d9, #e7d8ce 54%, #eee4da);
+}
+
+.hero-art::before,
+.hero-art::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+}
+
+.hero-art::before {
+    width: 310px;
+    height: 310px;
+}
+
+.hero-art::after {
+    width: 385px;
+    height: 385px;
+}
+
+.art-sun {
+    width: 230px;
+    height: 230px;
+    position: absolute;
+    top: 37px;
+    left: calc(50% - 115px);
+    border-radius: 50%;
+    background: rgba(247, 232, 210, 0.67);
+}
+
+.product-shadow {
+    width: 190px;
+    height: 24px;
+    position: absolute;
+    bottom: 76px;
+    left: calc(50% - 95px);
+    border-radius: 50%;
+    background: rgba(85, 71, 58, 0.18);
+    filter: blur(9px);
+}
+
+.product-bottle {
+    width: 143px;
+    position: relative;
+    z-index: 1;
+    margin-top: 28px;
+    filter: drop-shadow(12px 16px 13px rgba(90, 71, 58, 0.12));
+}
+
+.bottle-cap {
+    width: 43px;
+    height: 37px;
+    margin: 0 auto;
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(90deg, #d5c9b8, #f1e8d9 48%, #cbbda9);
+}
+
+.bottle-neck {
+    width: 57px;
+    height: 17px;
+    margin: auto;
+    background: #eadfcf;
+}
+
+.bottle-body {
+    height: 208px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 8px 12px;
+    border: 1px solid rgba(174, 151, 129, 0.32);
+    border-radius: 17px 17px 25px 25px;
+    background: linear-gradient(100deg, #f0e5d7, #fffaf0 48%, #eadbca);
+    color: #766d5d;
+    text-align: center;
+}
+
+.bottle-brand {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.bottle-rule {
+    width: 25px;
+    height: 1px;
+    margin: 9px 0 12px;
+    background: #c3a78d;
+}
+
+.bottle-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.1;
+}
+
+.bottle-volume {
+    margin-top: auto;
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+.art-caption {
+    position: absolute;
+    z-index: 2;
+    top: 29px;
+    right: 29px;
+    color: #78806f;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+}
+
+.art-caption span {
+    margin-left: 6px;
+    color: #a97568;
+    font-size: 17px;
+}
+
+.art-sticker {
+    width: 89px;
+    height: 89px;
+    position: absolute;
+    z-index: 2;
+    right: 13%;
+    bottom: 95px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(9deg);
+    border-radius: 50%;
+    background: #f6eee4;
+    color: #7e786a;
+    text-align: center;
+}
+
+.art-sticker span {
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.art-sticker strong {
+    color: #987568;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.promise-strip {
+    border-block: 1px solid #eee8df;
+}
+
+.promise-inner {
+    min-height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #77786e;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+}
+
+.promise-inner i {
+    color: #bf9281;
+    font-size: 13px;
+    font-style: normal;
+}
+
+.rituals {
+    padding-block: 100px 112px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 37px;
+}
+
+.section-heading .eyebrow,
+.story-copy .eyebrow {
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin-bottom: 0;
+    font-size: clamp(36px, 4.3vw, 52px);
+}
+
+.section-intro {
+    max-width: 305px;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ritual-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.ritual-card {
+    min-height: 310px;
+    position: relative;
+    overflow: hidden;
+    padding: 24px 25px;
+    border-radius: 5px;
+}
+
+.ritual-peach {
+    background: var(--peach);
+}
+
+.ritual-lilac {
+    background: var(--lilac);
+}
+
+.ritual-sage {
+    background: var(--sage);
+}
+
+.card-number {
+    color: #858276;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ritual-icon {
+    width: 56px;
+    height: 56px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 20px 0 15px;
+    border-radius: 50%;
+}
+
+.ritual-icon::before,
+.ritual-icon::after,
+.ritual-icon span {
+    position: absolute;
+    display: block;
+    content: "";
+    border-radius: 50%;
+}
+
+.ritual-icon::before {
+    width: 29px;
+    height: 38px;
+    transform: rotate(-35deg);
+}
+
+.ritual-icon::after {
+    width: 22px;
+    height: 29px;
+    transform: rotate(36deg) translate(9px, 0);
+}
+
+.ritual-icon span {
+    width: 2px;
+    height: 26px;
+    z-index: 1;
+    transform: rotate(33deg) translate(1px, 5px);
+    border-radius: 2px;
+    background: #78816c;
+}
+
+.icon-peach {
+    background: rgba(255, 250, 244, 0.55);
+}
+
+.icon-peach::before {
+    background: #c98973;
+}
+
+.icon-peach::after {
+    background: #e1ad91;
+}
+
+.icon-lilac {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.icon-lilac::before {
+    background: #a99bb8;
+}
+
+.icon-lilac::after {
+    background: #c5b7cd;
+}
+
+.icon-sage {
+    background: rgba(255, 255, 255, 0.52);
+}
+
+.icon-sage::before {
+    background: #8d9c7d;
+}
+
+.icon-sage::after {
+    background: #b1bd9f;
+}
+
+.ritual-card h3 {
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+.ritual-card p {
+    max-width: 290px;
+    margin-bottom: 17px;
+    color: #73746c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.card-link {
+    position: absolute;
+    bottom: 22px;
+    color: #55594d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.card-link span {
+    padding-left: 5px;
+}
+
+.story-section {
+    overflow: hidden;
+    background: #efeee5;
+}
+
+.story-inner {
+    min-height: 430px;
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding-block: 62px;
+}
+
+.story-orbit {
+    width: min(100%, 350px);
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    border: 1px solid #d6d9cd;
+    border-radius: 50%;
+}
+
+.orbit-circle {
+    width: 72%;
+    height: 72%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 36% 31%, rgba(255, 255, 255, 0.78), transparent 30%),
+        linear-gradient(145deg, #e7d8cc, #dce2d2);
+}
+
+.orbit-word {
+    position: absolute;
+    color: #737769;
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.orbit-top {
+    top: 11%;
+    right: 16%;
+}
+
+.orbit-bottom {
+    bottom: 12%;
+    left: 10%;
+}
+
+.orbit-flower {
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    color: #ad7d70;
+    font-size: 26px;
+}
+
+.story-copy {
+    max-width: 455px;
+}
+
+.story-copy h2 {
+    margin-bottom: 18px;
+}
+
+.story-copy > p:not(.eyebrow) {
+    margin-bottom: 24px;
+    color: #73746c;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.shop-section {
+    padding-block: 93px 100px;
+    text-align: center;
+}
+
+.shop-section .eyebrow {
+    margin-bottom: 12px;
+}
+
+.shop-description {
+    max-width: 430px;
+    margin: 15px auto 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.site-footer {
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px max(32px, calc((100% - 1120px) / 2));
+    border-top: 1px solid #eee8df;
+}
+
+.site-footer .brand {
+    font-size: 21px;
+}
+
+.site-footer .brand-mark {
+    width: 27px;
+    height: 27px;
+    font-size: 17px;
+}
+
+.site-footer p,
+.footer-top {
+    margin: 0;
+    color: #858379;
+    font-size: 11px;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr 0.85fr;
+        gap: 28px;
+        padding-block: 35px 48px;
+    }
+
+    .hero-art {
+        min-height: 390px;
+    }
+
+    .art-sticker {
+        right: 5%;
+        bottom: 68px;
+    }
+
+    .promise-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-block: 17px;
+    }
+
+    .story-inner {
+        gap: 44px;
+    }
+}
+
+@media (max-width: 620px) {
+    .page-width,
+    .site-header {
+        width: min(100% - 36px, 480px);
+    }
+
+    .site-header {
+        min-height: 76px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding-block: 13px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .site-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 7px;
+        font-size: 12px;
+    }
+
+    .header-link {
+        font-size: 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 45px;
+    }
+
+    h1 {
+        max-width: 410px;
+        font-size: clamp(47px, 13vw, 65px);
+    }
+
+    .hero-art {
+        min-height: 380px;
+    }
+
+    .hero-note {
+        margin-top: 32px;
+    }
+
+    .promise-inner {
+        column-gap: 11px;
+        row-gap: 5px;
+        font-size: 12px;
+    }
+
+    .promise-inner i:nth-of-type(2) {
+        display: none;
+    }
+
+    .rituals {
+        padding-block: 70px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 26px;
+    }
+
+    .ritual-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .ritual-card {
+        min-height: 280px;
+    }
+
+    .story-inner {
+        grid-template-columns: 1fr;
+        gap: 37px;
+        padding-block: 55px;
+    }
+
+    .story-orbit {
+        width: min(75vw, 300px);
+    }
+
+    .story-copy {
+        justify-self: center;
+    }
+
+    .shop-section {
+        padding-block: 70px;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-inline: 18px;
+        text-align: center;
+    }
+
+    .site-footer p {
+        order: 3;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,55 @@
+body {
+
+    font-family: "Poppins", sans-serif;
+    background: #fbf310;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: black;
+    background-color: rgb(13, 175, 91);
+    padding: 10px;
+    
+}
+
+#p1 {
+    
+    color: green;
+}
+
+#p2 {
+    
+    color: black;
+}
+
+#p3 {
+   
+    color: violet;
+}
+
+
+#p4 {
+   
+    color: red;
+}
+
+div {
+    text-align: center;
+    background-color: pink
+}
+
+.A {
+    font-size: 30px;
+}
+
+.B {
+    font-size: 20px;
+}
+
+h3#h1 {
+    font-size: 40px;
+
+}
+-->

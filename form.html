@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: chocolate;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Form</title>
+</head>
+<body align="center" style="background-color: chocolate;">
+    <main>
+        <h1 style="font-size: 2em;">Survey Form</h1>
+        <h3>Please fill out the form below:</h3>
+        <hr style="border: 1px solid black; width: 100%;">
+        <br>
+        <form action="index.html" method="get" required enctype="multipart/form-data">
+
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" required>
+            <br>
+            <br>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+            <br>
+            <br>
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" required>  
+            <br>
+            <br>
+
+            <label for="date">Date:</label>
+            <input type="date" name="date" id="date" required>      
+            <br>
+            <br>
+
+            <label for="gender">Gender:</label>
+            <input type="radio" name="gender" value="male" id="male" required>
+            <label for="male">Male</label> 
+            <input type="radio" name="gender" value="female" id="female" required>
+            <label for="female">Female</label> 
+            <br>
+            <br>
+
+            <label for="timezone">Timezone:</label>
+            <select name="timezone" id="timezone" required>     
+                
+                <option value="">Select a timezone</option>
+                <option value="UTC-12:00">UTC-12:00</option>
+                <option value="UTC-11:00">UTC-11:00</option>
+                <option value="UTC-10:00">UTC-10:00</option>
+                <option value="UTC-09:00">UTC-09:00</option>
+                <option value="UTC-08:00">UTC-08:00</option>
+                <option value="UTC-07:00">UTC-07:00</option>
+                <option value="UTC-06:00">UTC-06:00</option>
+                <option value="UTC-05:00">UTC-05:00</option>
+     
+            </select>
+            <br>
+            <br>     
+
+            
+            <input type="checkbox" name="interests" id="interests">
+            <label for="interests">I have read and agree to the terms and conditions</label>
+            <br
+            <br>
+            <br>
+
+            <label for="dropdown">Select:</label>
+            <select name="dropdown" id="dropdown" required>
+
+                <optgroup label="Dragon Ball Characters">
+                <option value="optgroup1">goku</option>
+                <option value="optgroup2">vegeta</option>
+                <option value="optgroup3">gohan</option>b
+            </optgroup>
+            <br>
+            <optgroup label="Dragon Ball Series">  
+                <option value="option1">dbz</option>
+                <option value="option2">db</option>
+                <option value="option3">dbs</option>
+            </select>
+            <br>
+            <br>
+
+            <textarea rows="7" column="20" name="write" id="write" placeholder="goooo!!!"></textarea>
+            <br>
+            <br>
+
+            <input type="file" name="upload" id="up" style="align-items: center;" accept=".png,.jpg">
+            <br>
+            <br>
+
+            <button type="submit">Submit</button>
+        </form>
+
+    <img src="https://images.seeklogo.com/logo-png/20/2/goku-logo-png_seeklogo-204487.png" alt="Goku Logo" style="width: 200px; height: auto; margin-top: 20px;"> 
+</body>
+</html>
+
+  
